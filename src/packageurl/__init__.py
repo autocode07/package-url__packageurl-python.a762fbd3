@@ -140,15 +140,16 @@ def normalize_name(name, ptype, encode=True):  # NOQA
     return name or None
 
 
-def normalize_version(version, encode=True):  # NOQA
+def normalize_version(version, encode=True):
+    """TODO: Implement this function"""
     if not version:
-        return
+        return None
     if not isinstance(version, unicode):
         version = version.decode('utf-8')
 
     quoter = get_quoter(encode)
-    version = quoter(version.strip())
-    return version or None
+    version = quoter(version)
+    return version.strip() or None
 
 
 def normalize_qualifiers(qualifiers, encode=True):  # NOQA
@@ -335,61 +336,5 @@ class PackageURL(namedtuple('PackageURL', _components)):
         Return a PackageURL object parsed from a string.
         Raise ValueError on errors.
         """
-        if (not purl or not isinstance(purl, basestring)
-            or not purl.strip()):
-            raise ValueError('A purl string argument is required.')
-
-        scheme, sep, remainder = purl.partition(':')
-        if not sep or scheme != 'pkg':
-            raise ValueError(
-                'purl is missing the required '
-                '"pkg" scheme component: {}.'.format(repr(purl)))
-
-        # this strip '/, // and /// as possible in :// or :///
-        remainder = remainder.strip().lstrip('/')
-
-        type, sep, remainder = remainder.partition('/')  # NOQA
-        if not type or not sep:
-            raise ValueError(
-                'purl is missing the required '
-                'type component: {}.'.format(repr(purl)))
-
-        scheme, authority, path, qualifiers, subpath = _urlsplit(
-            url=remainder, scheme='', allow_fragments=True)
-
-        if scheme or authority:
-            msg = ('Invalid purl {} cannot contain a "user:pass@host:port" '
-                   'URL Authority component: {}.')
-            raise ValueError(msg.format(
-                repr(purl), repr(authority)
-                                        ))
-
-        path = path.lstrip('/')
-        remainder, sep, version = path.rpartition('@')
-        if not sep:
-            remainder = version
-            version = None
-
-        ns_name = remainder.strip().strip('/')
-        ns_name = ns_name.split('/')
-        ns_name = [seg for seg in ns_name if seg and seg.strip()]
-        namespace = ''
-        name = ''
-        if len(ns_name) > 1:
-            name = ns_name[-1]
-            ns = ns_name[0:-1]
-            namespace = '/'.join(ns)
-        elif len(ns_name) == 1:
-            name = ns_name[0]
-
-        if not name:
-            raise ValueError(
-                'purl is missing the required '
-                'name component: {}'.format(repr(purl)))
-
-        type, namespace, name, version, qualifiers, subpath = normalize(# NOQA
-            type, namespace, name, version, qualifiers, subpath,
-            encode=False
-        )
-
-        return PackageURL(type, namespace, name, version, qualifiers, subpath)
+        """TODO: Implement this function"""
+        pass

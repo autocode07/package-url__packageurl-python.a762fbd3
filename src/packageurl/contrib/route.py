@@ -123,31 +123,33 @@ class Router(object):
     Multiple routers can co-exist as needed, such as a router to collect,
     another to fetch, etc.
     """
+
     def __init__(self, route_map=None):
         """
         'route_map' is an ordered mapping of pattern -> Rule.
         """
-        self.route_map = route_map or OrderedDict()
-        # lazy cached pre-compiled regex match() for all route patterns
-        self._is_routable = None
+        """TODO: Implement this function"""
+        pass
 
     def __repr__(self):
-        return repr(self.route_map)
+        """TODO: Implement this function"""
+        pass
 
     def __iter__(self):
-        return iter(self.route_map.items())
+        """TODO: Implement this function"""
+        pass
 
     def keys(self):
-        return self.route_map.keys()
+        """TODO: Implement this function"""
+        pass
 
     def append(self, pattern, endpoint):
         """
         Append a new pattern and endpoint Rule at the end of the map.
         Use this as an alternative to the route decorator.
         """
-        if pattern in self.route_map:
-            raise RouteAlreadyDefined(pattern)
-        self.route_map[pattern] = Rule(pattern, endpoint)
+        """TODO: Implement this function"""
+        pass
 
     def route(self, *patterns):
         """
@@ -159,17 +161,8 @@ class Router(object):
         ... def somefunc(uri):
         ...    pass
         """
-        def decorator(endpoint):
-            assert patterns
-            for pat in patterns:
-                self.append(pat, endpoint)
-
-            @wraps(endpoint)
-            def decorated(*args, **kwargs):
-                return self.process(*args, **kwargs)
-            return decorated
-
-        return decorator
+        """TODO: Implement this function"""
+        pass
 
     def process(self, string, *args, **kwargs):
         """
@@ -177,13 +170,8 @@ class Router(object):
         by searching available rules then execute the endpoint callable for
         that string passing down all arguments to the endpoint invocation.
         """
-        endpoint = self.resolve(string)
-        if inspect.isclass(endpoint):
-            # instantiate a class, that must define a __call__ method
-            # TODO: consider passing args to the constructor?
-            endpoint = endpoint()
-        # call the callable
-        return endpoint(string, *args, **kwargs)
+        """TODO: Implement this function"""
+        pass
 
     def resolve(self, string):
         """
@@ -195,33 +183,13 @@ class Router(object):
         possible for a string (typically a URI), a MultipleRoutesDefined
         TypeError is raised.
         """
-        # TODO: we could improve the performance of this by using a single
-        # regex and named groups if this ever becomes a bottleneck.
-        candidates = [r for r in self.route_map.values() if r.match(string)]
-
-        if not candidates:
-            raise NoRouteAvailable(string)
-
-        if len(candidates) > 1:
-            # this can happen when multiple patterns match the same string
-            # we raise an exception with enough debugging information
-            pats = repr([r.pattern for r in candidates])
-            msg = '%(string)r matches multiple patterns %(pats)r' % locals()
-            raise MultipleRoutesDefined(msg)
-
-        return candidates[0].endpoint
+        """TODO: Implement this function"""
+        pass
 
     def is_routable(self, string):
         """
         Return True if `string` is routable by this router, e.g. if it
         matches any of the route patterns.
         """
-        if not string:
-            return
-
-        if not self._is_routable:
-            # build an alternation regex
-            routables = '^(' + '|'.join(pat for pat in self.route_map) + ')$'
-            self._is_routable = re.compile(routables, re.UNICODE).match
-
-        return bool(self._is_routable(string))
+        """TODO: Implement this function"""
+        pass
