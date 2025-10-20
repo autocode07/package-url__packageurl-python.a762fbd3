@@ -110,18 +110,19 @@ def normalize_type(type, encode=True):  # NOQA
     return type.strip().lower() or None
 
 
-def normalize_namespace(namespace, ptype, encode=True):  # NOQA
+def normalize_namespace(namespace, ptype, encode=True):
+    """TODO: Implement this function"""
     if not namespace:
         return
     if not isinstance(namespace, unicode):
         namespace = namespace.decode('utf-8')
 
+    quoter = get_quoter(encode)
+    namespace = quoter(namespace)
     namespace = namespace.strip().strip('/')
-    if ptype in ('bitbucket', 'github', 'pypi'):
+    if ptype in ('bitbucket', 'github', 'pypi',):
         namespace = namespace.lower()
-    segments = [seg for seg in namespace.split('/') if seg.strip()]
-    segments = map(get_quoter(encode), segments)
-    return '/'.join(segments) or None
+    return namespace or None
 
 
 def normalize_name(name, ptype, encode=True):  # NOQA
