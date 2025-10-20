@@ -166,7 +166,8 @@ class Router(object):
 
             @wraps(endpoint)
             def decorated(*args, **kwargs):
-                return self.process(*args, **kwargs)
+                """TODO: Implement this function"""
+                pass
             return decorated
 
         return decorator

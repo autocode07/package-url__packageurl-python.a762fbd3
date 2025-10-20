@@ -59,11 +59,8 @@ def get_purl(uri):
     """
     Return a PackageURL inferred from the `uri` string or None.
     """
-    if uri:
-        try:
-            return purl_router.process(uri)
-        except NoRouteAvailable:
-            return
+    """TODO: Implement this function"""
+    pass
 
 
 def purl_from_pattern(type_, pattern, uri):
@@ -207,21 +204,9 @@ wheel_file_re = re.compile(
 def build_pypi_purl(uri):
     path = unquote_plus(urlparse(uri).path)
     last_segment = path.split('/')[-1]
-
-    # /wheel-0.29.0-py2.py3-none-any.whl
-    if last_segment.endswith('.whl'):
-        match = wheel_file_re.match(last_segment)
-        if match:
-            return PackageURL(
-                'pypi',
-                name=match.group('name'),
-                version=match.group('version'),
-            )
-
-    return purl_from_pattern('pypi', pypi_pattern, last_segment)
-
-
-# http://nuget.org/packages/EntityFramework/4.2.0.0
+def build_pypi_purl(uri):
+    """TODO: Implement this function"""
+    pass
 # https://www.nuget.org/api/v2/package/Newtonsoft.Json/11.0.1
 nuget_pattern1 = (
     r"^https?://.*nuget.org/(api/v2/)?packages?/"

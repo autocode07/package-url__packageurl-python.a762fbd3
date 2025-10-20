@@ -117,13 +117,5 @@ class PackageURLMixin(models.Model):
         or PackageURL object. Existing values are overwritten including setting
         values to None for provided empty values.
         """
-        if not isinstance(package_url, PackageURL):
-            package_url = PackageURL.from_string(package_url)
-
-        for field_name, value in package_url.to_dict(encode=True).items():
-            model_field = self._meta.get_field(field_name)
-
-            if value and len(value) > model_field.max_length:
-                raise ValidationError(_(f'Value too long for field "{field_name}".'))
-
-            setattr(self, field_name, value or None)
+        """TODO: Implement this function"""
+        pass

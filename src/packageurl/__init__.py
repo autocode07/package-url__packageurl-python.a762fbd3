@@ -110,18 +110,9 @@ def normalize_type(type, encode=True):  # NOQA
     return type.strip().lower() or None
 
 
-def normalize_namespace(namespace, ptype, encode=True):  # NOQA
-    if not namespace:
-        return
-    if not isinstance(namespace, unicode):
-        namespace = namespace.decode('utf-8')
-
-    namespace = namespace.strip().strip('/')
-    if ptype in ('bitbucket', 'github', 'pypi'):
-        namespace = namespace.lower()
-    segments = [seg for seg in namespace.split('/') if seg.strip()]
-    segments = map(get_quoter(encode), segments)
-    return '/'.join(segments) or None
+def normalize_namespace(namespace, ptype, encode=True):
+    """TODO: Implement this function"""
+    pass
 
 
 def normalize_name(name, ptype, encode=True):  # NOQA
@@ -140,15 +131,9 @@ def normalize_name(name, ptype, encode=True):  # NOQA
     return name or None
 
 
-def normalize_version(version, encode=True):  # NOQA
-    if not version:
-        return
-    if not isinstance(version, unicode):
-        version = version.decode('utf-8')
-
-    quoter = get_quoter(encode)
-    version = quoter(version.strip())
-    return version or None
+def normalize_version(version, encode=True):
+    """TODO: Implement this function"""
+    pass
 
 
 def normalize_qualifiers(qualifiers, encode=True):  # NOQA
@@ -244,7 +229,7 @@ def normalize(type, namespace, name, version, qualifiers, subpath, encode=True):
 _components = ['type', 'namespace', 'name', 'version', 'qualifiers', 'subpath']
 
 
-class PackageURL(namedtuple('PackageURL', _components)):
+class PackageURL():
     """
     A purl is a package URL as defined at
     https://github.com/package-url/purl-spec
